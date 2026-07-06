@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY NATIVE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ocean-deep:#08262d;
+    --ocean-mid:#0e3b44;
+    --ocean-soft:#154a55;
+    --gold:#e0a63b;
+    --gold-soft:#f0c878;
+    --terracotta:#c1440e;
+    --sand:#f6f1e2;
+    --ink:#152220;
+    --white:#fffaf0;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--sand);
+    color:var(--ink);
+    font-family:'Mukta', sans-serif;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{
+    font-family:'Yatra One', cursive;
+    font-weight:400;
+    letter-spacing:0.5px;
+  }
+  .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    font-size:0.85rem;
+  }
+
+  /* ---------- Kolam dot pattern (signature motif) ---------- */
+  .kolam-bg{
+    background-image: radial-gradient(var(--gold) 1.4px, transparent 1.6px);
+    background-size: 26px 26px;
+    opacity:0.16;
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+  }
+  .kolam-divider{
+    height:34px;
+    width:100%;
+    background-image: radial-gradient(var(--gold) 2px, transparent 2.2px);
+    background-size: 22px 22px;
+    background-position:center;
+    opacity:0.55;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:18px 6vw;
+    background:linear-gradient(180deg, rgba(8,38,45,0.85), rgba(8,38,45,0));
+    color:var(--white);
+  }
+  header .brand{
+    font-family:'Yatra One', cursive;
+    font-size:1.3rem;
+    letter-spacing:1px;
+    color:var(--gold-soft);
+  }
+  header nav a{
+    color:var(--white);
+    text-decoration:none;
+    font-size:0.85rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    margin-left:28px;
+    opacity:0.85;
+    transition:opacity .2s;
+  }
+  header nav a:hover{opacity:1; color:var(--gold-soft);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    background:
+      radial-gradient(ellipse at 50% 20%, var(--ocean-soft), transparent 60%),
+      linear-gradient(160deg, var(--ocean-deep) 0%, var(--ocean-mid) 55%, var(--ocean-deep) 100%);
+    color:var(--white);
+    padding:40px 20px;
+  }
+  .hero .eyebrow{color:var(--gold-soft); margin-bottom:18px; position:relative; z-index:2;}
+  .hero h1{
+    font-size:clamp(3.2rem, 10vw, 7rem);
+    margin:0;
+    color:var(--white);
+    text-shadow: 0 0 40px rgba(224,166,59,0.35);
+    position:relative; z-index:2;
+    line-height:1;
+  }
+  .hero .place{
+    margin-top:10px;
+    font-size:clamp(1.6rem, 5vw, 3rem);
+    letter-spacing:10px;
+    color:var(--gold);
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    position:relative; z-index:2;
+  }
+  .hero .tagline{
+    margin-top:26px;
+    max-width:520px;
+    font-size:1rem;
+    line-height:1.7;
+    color:#d9e6e4;
+    position:relative; z-index:2;
+  }
+  .scroll-cue{
+    margin-top:52px;
+    width:26px;height:42px;
+    border:2px solid var(--gold-soft);
+    border-radius:20px;
+    position:relative; z-index:2;
+  }
+  .scroll-cue::before{
+    content:'';
+    position:absolute;
+    top:8px; left:50%;
+    width:4px;height:8px;
+    background:var(--gold-soft);
+    border-radius:2px;
+    transform:translateX(-50%);
+    animation:dot 1.6s infinite;
+  }
+  @keyframes dot{
+    0%{opacity:1; top:8px;}
+    60%{opacity:0; top:22px;}
+    100%{opacity:0; top:8px;}
+  }
+
+  /* ---------- Section shells ---------- */
+  section{
+    padding:100px 6vw;
+    position:relative;
+  }
+  .section-head{
+    text-align:center;
+    max-width:640px;
+    margin:0 auto 56px auto;
+  }
+  .section-head .eyebrow{color:var(--terracotta);}
+  .section-head h2{
+    font-size:clamp(2rem, 4vw, 2.8rem);
+    margin:8px 0 14px 0;
+    color:var(--ocean-deep);
+  }
+  .section-head p{
+    color:#4b5a56;
+    line-height:1.7;
+    font-size:1rem;
+  }
+
+  /* ---------- Feature image (clickable) ---------- */
+  .feature-wrap{
+    display:flex;
+    justify-content:center;
+  }
+  .feature-frame{
+    max-width:760px;
+    width:100%;
+    cursor:pointer;
+    border:none;
+    background:none;
+    padding:0;
+    text-align:center;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .feature-image{
+    position:relative;
+    border-radius:6px;
+    overflow:hidden;
+    border:6px solid var(--white);
+    outline:2px solid var(--gold);
+    outline-offset:6px;
+    box-shadow:0 30px 60px -20px rgba(8,38,45,0.45);
+    transition:transform .45s ease, box-shadow .45s ease;
+  }
+  .feature-frame:hover .feature-image, .feature-frame:focus-visible .feature-image{
+    transform:translateY(-6px);
+    box-shadow:0 40px 70px -18px rgba(8,38,45,0.55);
+  }
+  .feature-image img{
+    display:block;
+    width:100%;
+    height:440px;
+    object-fit:cover;
+    filter:saturate(1.05);
+  }
+  .feature-image .overlay{
+    position:absolute;
+    inset:auto 0 0 0;
+    padding:26px 24px 20px 24px;
+    background:linear-gradient(0deg, rgba(8,38,45,0.92), rgba(8,38,45,0));
+    color:var(--white);
+    text-align:left;
+  }
+  .feature-image .overlay .cta{
+    color:var(--gold-soft);
+    font-size:0.8rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .feature-image .overlay .cta svg{
+    transition:transform .3s;
+  }
+  .feature-frame:hover .overlay .cta svg{transform:translateX(6px);}
+  .feature-image .overlay h3{
+    margin:4px 0 0 0;
+    font-size:1.4rem;
+    color:var(--white);
+  }
+  .feature-caption{
+    margin-top:18px;
+    color:#5c6a66;
+    font-size:0.9rem;
+    font-style:italic;
+    font-family:'Cormorant Garamond', serif;
+  }
+
+  /* ---------- Facts table ---------- */
+  .facts-card{
+    max-width:640px;
+    margin:0 auto;
+    background:var(--white);
+    border-radius:10px;
+    box-shadow:0 20px 45px -25px rgba(8,38,45,0.4);
+    overflow:hidden;
+    border:1px solid #e9e0c8;
+  }
+  table.facts{
+    width:100%;
+    border-collapse:collapse;
+  }
+  table.facts th{
+    text-align:left;
+    background:var(--ocean-deep);
+    color:var(--gold-soft);
+    padding:16px 26px;
+    font-size:0.75rem;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    font-weight:600;
+  }
+  table.facts td{
+    padding:20px 26px;
+    border-bottom:1px solid #f0ead4;
+    font-size:1.05rem;
+  }
+  table.facts tr:last-child td{border-bottom:none;}
+  table.facts td.metric{
+    color:var(--terracotta);
+    font-weight:600;
+    display:flex;
+    align-items:center;
+    gap:12px;
+  }
+  table.facts td.value{
+    color:var(--ink);
+    font-weight:600;
+    text-align:right;
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.3rem;
+  }
+  table.facts tr:hover td{background:#fbf7ea;}
+  .metric .dot{
+    width:8px;height:8px;
+    border-radius:50%;
+    background:var(--gold);
+    flex-shrink:0;
+  }
+  .facts-note{
+    text-align:center;
+    color:#8a938f;
+    font-size:0.8rem;
+    margin-top:16px;
+  }
+
+  /* ---------- Gallery (famous places) ---------- */
+  .gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));
+    gap:38px 30px;
+    max-width:1100px;
+    margin:0 auto;
+  }
+  .place-card{
+    text-align:center;
+  }
+  .gopuram-frame{
+    aspect-ratio:4/5;
+    clip-path: polygon(50% 0%, 88% 16%, 100% 38%, 100% 100%, 0% 100%, 0% 38%, 12% 16%);
+    overflow:hidden;
+    background:var(--ocean-deep);
+    position:relative;
+    box-shadow:0 18px 35px -18px rgba(8,38,45,0.5);
+    transition:transform .35s ease;
+  }
+  .place-card:hover .gopuram-frame{transform:translateY(-8px) scale(1.02);}
+  .gopuram-frame img{
+    width:100%; height:100%;
+    object-fit:cover;
+    transition:transform .5s ease;
+  }
+  .place-card:hover .gopuram-frame img{transform:scale(1.08);}
+  .gopuram-frame::after{
+    content:'';
+    position:absolute; inset:0;
+    background:linear-gradient(0deg, rgba(8,38,45,0.55), transparent 55%);
+  }
+  .place-card h3{
+    margin:20px 0 6px 0;
+    font-size:1.15rem;
+    color:var(--ocean-deep);
+  }
+  .place-card p{
+    margin:0;
+    font-size:0.88rem;
+    line-height:1.55;
+    color:#5c6a66;
+    padding:0 8px;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ocean-deep);
+    color:#c8d6d3;
+    text-align:center;
+    padding:50px 20px 34px 20px;
+  }
+  footer .brand{
+    font-family:'Yatra One', cursive;
+    color:var(--gold-soft);
+    font-size:1.4rem;
+    letter-spacing:1px;
+  }
+  footer p{
+    font-size:0.82rem;
+    margin-top:10px;
+    color:#8fa19d;
+  }
+
+  @media (max-width:640px){
+    .feature-image img{height:300px;}
+    section{padding:80px 6vw;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">My Native</div>
+  <nav>
+    <a href="#hero-image">Chennai</a>
+    <a href="#facts">Facts</a>
+    <a href="#gallery">Landmarks</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="kolam-bg"></div>
+  <div class="eyebrow">இது எனது தாயகம் · this is my homeland</div>
+  <h1>CHENNAI</h1>
+  <div class="place">My Native</div>
+  <p class="tagline">Where the Bay of Bengal meets temple gopurams, filter coffee mornings, and four centuries of history along the Coromandel Coast.</p>
+  <div class="scroll-cue"></div>
+</section>
+
+<div class="kolam-divider"></div>
+
+<!-- FEATURE IMAGE -->
+<section id="hero-image">
+  <div class="section-head">
+    <div class="eyebrow">The Gateway to South India</div>
+    <h2>A City by the Sea</h2>
+    <p>Chennai has grown from a 17th-century trading outpost into the cultural and economic capital of Tamil Nadu — without ever losing its coastline.</p>
+  </div>
+  <div class="feature-wrap">
+    <button class="feature-frame" onclick="document.getElementById('gallery').scrollIntoView({behavior:'smooth'})" aria-label="View famous places in Chennai">
+      <div class="feature-image">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/9/96/Marina_Beach%2C_Chennai%2C_Tamil_Nadu.JPG" alt="Marina Beach, Chennai">
+        <div class="overlay">
+          <span class="cta">Explore famous places
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+          <h3>Marina Beach — click to discover more</h3>
+        </div>
+      </div>
+    </button>
+  </div>
+  <p class="feature-caption">Marina Beach stretches nearly 13 km along the Bay of Bengal, making it one of the longest urban beaches in the world.</p>
+</section>
+
+<div class="kolam-divider"></div>
+
+<!-- FACTS TABLE -->
+<section id="facts">
+  <div class="section-head">
+    <div class="eyebrow">City at a Glance</div>
+    <h2>Chennai in Numbers</h2>
+    <p>Key statistics for the capital of Tamil Nadu.</p>
+  </div>
+  <div class="facts-card">
+    <table class="facts">
+      <tr><th>Metric</th><th style="text-align:right;">Value</th></tr>
+      <tr>
+        <td class="metric"><span class="dot"></span>Population (City)</td>
+        <td class="value">≈ 4.68 Million</td>
+      </tr>
+      <tr>
+        <td class="metric"><span class="dot"></span>Latitude</td>
+        <td class="value">13.0827° N</td>
+      </tr>
+      <tr>
+        <td class="metric"><span class="dot"></span>Longitude</td>
+        <td class="value">80.2707° E</td>
+      </tr>
+      <tr>
+        <td class="metric"><span class="dot"></span>Area</td>
+        <td class="value">426 km²</td>
+      </tr>
+    </table>
+  </div>
+  <p class="facts-note">Population figures based on the 2011 Census (Greater Chennai Corporation limits).</p>
+</section>
+
+<div class="kolam-divider"></div>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-head">
+    <div class="eyebrow">Landmarks Worth the Trip</div>
+    <h2>Famous Places in Chennai</h2>
+    <p>From ancient temples to colonial forts — six places that define the city's character.</p>
+  </div>
+  <div class="gallery-grid">
+
+    <div class="place-card">
+      <div class="gopuram-frame">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Sunrise_at_Chennai_Marina_beach.jpg" alt="Marina Beach sunrise">
+      </div>
+      <h3>Marina Beach</h3>
+      <p>One of the world's longest urban beaches, alive with sunrise walkers, kite-flyers, and roasted-peanut vendors.</p>
+    </div>
+
+    <div class="place-card">
+      <div class="gopuram-frame">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6f/Chennai_Kapaleeshwarar_Temple.jpg" alt="Kapaleeshwarar Temple">
+      </div>
+      <h3>Kapaleeshwarar Temple</h3>
+      <p>A centuries-old Dravidian-style temple in Mylapore, famed for its towering, sculpture-covered gopuram.</p>
+    </div>
+
+    <div class="place-card">
+      <div class="gopuram-frame">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b0/Fort_St._George%2C_Chennai_2.jpg" alt="Fort St. George">
+      </div>
+      <h3>Fort St. George</h3>
+      <p>Built in 1639, this was the first English fortress in India and is now home to the Tamil Nadu Legislative Assembly.</p>
+    </div>
+
+    <div class="place-card">
+      <div class="gopuram-frame">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/aa/Santhome_Basilica.jpg" alt="San Thome Basilica">
+      </div>
+      <h3>San Thome Basilica</h3>
+      <p>A striking neo-Gothic cathedral built over the tomb of St. Thomas the Apostle, one of only three churches worldwide built over an apostle's grave.</p>
+    </div>
+
+    <div class="place-card">
+      <div class="gopuram-frame">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/7c/Valluvar_Kottam.JPG" alt="Valluvar Kottam">
+      </div>
+      <h3>Valluvar Kottam</h3>
+      <p>A monument shaped like a temple chariot, built in honour of the revered Tamil poet-saint Thiruvalluvar.</p>
+    </div>
+
+    <div class="place-card">
+      <div class="gopuram-frame">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/07/Government_Museum_Egmore_Chennai_India.jpg" alt="Government Museum, Egmore">
+      </div>
+      <h3>Government Museum</h3>
+      <p>Established in 1851 in Egmore, it's the second-oldest museum in India, home to rare bronzes and archaeological treasures.</p>
+    </div>
+
+  </div>
+</section>
+
+<div class="kolam-divider"></div>
+
+<!-- ABOUT / CLOSING NOTE -->
+<section id="about" style="padding-top:80px; padding-bottom:80px;">
+  <div class="section-head" style="margin-bottom:0;">
+    <div class="eyebrow">About My Native</div>
+    <h2>Home is Chennai</h2>
+    <p style="font-size:1.05rem; line-height:1.9;">
+      Chennai isn't just a city to me — it's home. It's the smell of filter coffee in the morning,
+      the sound of temple bells at dawn, and the warm evening breeze off Marina Beach.
+      No matter where life takes me, this is the place I'll always come back to.
+      This is my native. This is Chennai. 🏡💛
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">My Native · Chennai</div>
+  <p>Made with pride for the city by the sea.</p>
+</footer>
+
+</body>
+</html>
